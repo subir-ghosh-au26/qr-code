@@ -1,0 +1,66 @@
+/* Main wrapper to center the button below the QR code */
+.downloadable-qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; /* Space between QR code and button */
+}
+
+/* Container for the QR code and background image layering */
+.qr-bg-container {
+  position: relative;
+  display: inline-block;
+  border: 8px solid #333;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* The background image layer */
+.qr-background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Sits at the back */
+  opacity: 0.5; /* Reduced opacity for better scannability */
+}
+
+/* The QR code canvas layer */
+.qr-foreground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2; /* Sits on top of the background */
+}
+
+/* This rule is crucial for the high-resolution trick to work.
+   It scales the oversized canvas down to fit its container. */
+.qr-foreground canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Styles for the download button */
+.download-button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, transform 0.1s ease;
+}
+
+.download-button:hover {
+  background-color: #0056b3;
+}
+
+.download-button:active {
+  transform: scale(0.98);
+}

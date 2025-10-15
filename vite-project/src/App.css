@@ -1,0 +1,58 @@
+/* --- Main App Styling --- */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100vh;
+  font-family: sans-serif;
+}
+
+.qr-image-container {
+  width: 250px;
+  height: 250px;
+  display: grid; /* Use Grid layout */
+  place-items: center; /* Center items in the grid both vertically and horizontally */
+  background-color: white;
+}
+
+.under,
+.over {
+  grid-area: 1 / 1;
+}
+
+.under {
+  width: 100%;
+  height: 100%;
+}
+
+.over {
+  z-index: 10;
+
+  /* Styling for the circular frame */
+  border: 4px solid #002d62;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.download-button {
+  margin-top: 25px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #007bff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.download-button:hover {
+  background-color: #0056b3;
+}
